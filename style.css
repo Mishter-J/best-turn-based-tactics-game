@@ -1,0 +1,99 @@
+/* Emberfall Tactics — dark lantern-lit panel beside the board. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #141824; color: #e8ecf5;
+  font-family: system-ui, "Segoe UI", sans-serif;
+}
+#layout {
+  display: flex; gap: 14px; padding: 14px;
+  max-width: 1280px; margin: 0 auto; align-items: flex-start;
+}
+#board-wrap { position: relative; flex: 0 0 auto; }
+#board {
+  display: block; border: 3px solid #3a4260; border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.55); cursor: pointer;
+  width: 768px; height: 576px;
+}
+#legend {
+  display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;
+  font-size: 12.5px; color: #b9c2d8;
+}
+#legend .sw {
+  display: inline-block; width: 13px; height: 13px; border-radius: 3px;
+  margin-right: 5px; vertical-align: -2px; border: 1px solid #0008;
+}
+.sw.move { background: rgba(70,160,255,.75); }
+.sw.threat { background: rgba(255,70,55,.65); }
+.sw.forest { background: #1e4d2a; }
+.sw.hill { background: #7d7a52; }
+.sw.river { background: #1d5f8a; }
+.sw.wall { background: #5c5f6b; }
+#panel { flex: 1 1 auto; min-width: 330px; }
+#panel h1 { margin: 2px 0 6px; font-size: 27px; letter-spacing: .3px; }
+#objective { margin: 0 0 10px; font-size: 14.5px; line-height: 1.45; color: #cfd8ec; }
+#statusbar {
+  display: flex; justify-content: space-between; font-weight: 700;
+  background: #1e2538; border: 1px solid #39436a; border-radius: 7px;
+  padding: 7px 11px; font-size: 14.5px;
+}
+#phase { margin: 9px 0 4px; font-weight: 700; color: #ffd76a; font-size: 15px; }
+.label {
+  margin: 11px 0 5px; font-size: 11.5px; text-transform: uppercase;
+  letter-spacing: 1.4px; color: #8d99b8;
+}
+#turn-order { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  padding: 3px 8px; border-radius: 20px; font-size: 12.5px; font-weight: 600;
+  background: #232b45; border: 2px solid #39436a;
+}
+.chip.player { border-color: #3fa7ff; }
+.chip.enemy { border-color: #ff5a4e; }
+.chip.active { background: #ffd76a; color: #1a1405; border-color: #fff0b8; }
+.chip.acted { opacity: .45; }
+.chip.dead { opacity: .3; text-decoration: line-through; }
+#card {
+  margin-top: 12px; background: #1e2538; border: 1px solid #39436a;
+  border-radius: 9px; padding: 11px 13px; min-height: 138px;
+}
+#card h3 { margin: 0 0 7px; font-size: 18px; }
+#card h3 small { color: #9fb0d0; font-weight: 600; }
+.badge {
+  display: inline-block; width: 24px; height: 24px; line-height: 24px;
+  text-align: center; border-radius: 50%; color: #fff; font-size: 14px;
+}
+.badge.player { background: #3fa7ff; }
+.badge.enemy { background: #ff5a4e; }
+.stats { display: flex; gap: 13px; font-size: 14px; flex-wrap: wrap; }
+.stats b { color: #ffd76a; }
+.weapon, .ability, .blurb, .reasons, .hint { margin: 7px 0 0; font-size: 13.5px; line-height: 1.4; }
+.ability b { color: #ffb35c; }
+.blurb { color: #a9b6d2; font-style: italic; }
+.preview-big {
+  display: flex; gap: 16px; font-size: 21px; font-weight: 800; color: #ffd76a;
+}
+.hint { color: #8affc1; }
+#buttons { display: flex; gap: 8px; margin-top: 12px; }
+#buttons button, .banner button {
+  flex: 1; padding: 10px 6px; font-size: 14px; font-weight: 700;
+  background: #2a3352; color: #e8ecf5; border: 2px solid #4a5680;
+  border-radius: 8px; cursor: pointer;
+}
+#buttons button:hover:not(:disabled), .banner button:hover { background: #36436e; }
+#buttons button:disabled { opacity: .4; cursor: default; }
+#log {
+  background: #11151f; border: 1px solid #2c3450; border-radius: 8px;
+  padding: 8px 11px; font-size: 13px; line-height: 1.5; min-height: 104px;
+  color: #c6d2ea;
+}
+#help { font-size: 12.5px; color: #8d99b8; line-height: 1.5; }
+.banner {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(10,12,20,.78); border-radius: 8px; padding: 30px; z-index: 5;
+}
+.banner.hidden { display: none; }
+.banner h2 { font-size: 34px; margin: 0 0 10px; }
+.banner.player h2 { color: #ffd76a; }
+.banner.enemy h2 { color: #ff8a7a; }
+.banner p { font-size: 16px; max-width: 480px; line-height: 1.5; }
+.banner button { flex: 0 0 auto; padding: 11px 26px; margin-top: 8px; }

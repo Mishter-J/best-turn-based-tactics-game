@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — Hold the Lantern Bridge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="layout">
+  <section id="board-wrap">
+    <canvas id="board" width="768" height="576"></canvas>
+    <div id="banner" class="banner hidden"></div>
+    <div id="legend">
+      <span><i class="sw move"></i>move</span>
+      <span><i class="sw threat"></i>strike range</span>
+      <span><i class="sw forest"></i>forest: cover, slow</span>
+      <span><i class="sw hill"></i>hill: +aim</span>
+      <span><i class="sw river"></i>river: impassable</span>
+      <span><i class="sw wall"></i>ruin: blocks shots</span>
+    </div>
+  </section>
+  <aside id="panel">
+    <h1>🔥 Emberfall Tactics</h1>
+    <p id="objective"><b>Hold the Lantern Bridge.</b> Break Varg's toll-band
+      before round 10 ends. Flank for +3, hide in emberpines, shoot from hills.</p>
+    <div id="statusbar"><span id="round"></span><span id="forces"></span></div>
+    <div id="phase"></div>
+    <div class="label">Turn order</div>
+    <div id="turn-order"></div>
+    <div id="card"></div>
+    <div id="buttons">
+      <button id="ability-btn">★ Ability [Q]</button>
+      <button id="wait-btn">Wait [E]</button>
+      <button id="restart-btn">Restart [R]</button>
+    </div>
+    <div class="label">Battle log</div>
+    <div id="log"></div>
+    <p id="help">Click a blue tile to move, a red-ringed enemy to strike
+      (hover first for the damage preview). Keys: arrows/WASD cursor ·
+      Enter confirm · Q ability · E wait · Tab inspect · Esc cancel · R restart.</p>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
